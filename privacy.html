@@ -29,12 +29,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="./" aria-label="UNBND home"><img src="unbnd-icon.svg" alt="" width="40" height="40">UNBND</a>
-<nav aria-label="Main navigation"><a href="./#support">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="delete-account.html">Delete account</a></nav>
+<nav aria-label="Main navigation"><a href="./#support">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav>
 </header><main class="document" id="main" tabindex="-1">
 
   <h1>Privacy Policy</h1>
-  <p class="muted small">Last updated 20 September 2026. This policy covers the UNBND mobile app (Android and iOS)
-  and the backend that serves it.</p>
+  <p class="muted small">Last updated 29 November 2026. This policy covers the UNBND mobile app (Android and iOS),
+  the no-account web ticket that opens from a booth QR code, optional queue text messages (SMS), and the backend
+  that serves them. Use of UNBND is also governed by the <a href="terms.html">Terms of Service</a>.</p>
 
   <h2>Who is responsible</h2>
   <p>UNBND is built and operated by an individual developer. For any privacy question, or to ask what data is held
@@ -93,6 +94,51 @@
     company and table, and says where you are in that queue.</li>
   </ul>
 
+  <h3>Web guest tickets — no account</h3>
+  <p>Opening a booth's QR code in a phone browser lets a student join that booth's queue without installing the app
+  or creating an account. For a web guest, UNBND stores:</p>
+  <ul>
+    <li><strong>The name you type</strong>, and the <strong>majors and academic year</strong> you choose, if any.
+    These go to the recruiters at that booth with your ticket.</li>
+    <li><strong>An anonymous guest identity.</strong> The authentication service creates a guest identity with no
+    email address or password, so your browser can keep track of your ticket. The browser stores that session and
+    your private ticket key.</li>
+    <li><strong>Your ticket and its queue activity</strong>, the same as for app users (see above).</li>
+    <li><strong>A private ticket key.</strong> It is a random secret used to reopen your ticket, not your ticket
+    number or phone number. UNBND stores a one-way hash of it and an encrypted copy.</li>
+    <li><strong>Rate-limit counters.</strong> To prevent abuse, the guest service counts requests per guest session,
+    per phone number and per network address. It stores one-way hashes of the phone number and network address,
+    never the values themselves.</li>
+  </ul>
+
+  <h3 id="sms">Text messages (SMS) — web guests, optional</h3>
+  <p>On a booth's web join page, a guest can turn on <strong>Optional text notifications</strong>. The switch is off
+  by default, and texts are not required to join. If you turn it on and enter a US mobile number, you agree to
+  receive UNBND queue texts about that ticket. The exact wording, frequency and opt-out terms are in the
+  <a href="terms.html#sms">Terms of Service</a>.</p>
+  <ul>
+    <li><strong>What UNBND stores.</strong> Your mobile number (normalized to +1 format), the time you agreed, and
+    which version of the consent wording you saw.</li>
+    <li><strong>What UNBND sends.</strong> At most two texts per ticket: a join confirmation, and a message when a
+    recruiter calls you. A text can include the company name, table, ticket number, the recruiter's display name,
+    your arrival deadline and your private ticket link. UNBND does not send marketing or promotional texts.</li>
+    <li><strong>Message frequency</strong> depends on queue activity: up to 2 texts per ticket, and a web guest
+    can hold up to 2 active tickets per fair. <strong>Message and data rates may apply.</strong></li>
+    <li><strong>Delivery records.</strong> For each text, UNBND records its type, the delivery provider's message
+    ID, its delivery status and any error code, the number of message segments, and the price the provider
+    reports. UNBND does not store the text of each message. It composes the text when sending and passes it to the
+    delivery provider.</li>
+    <li><strong>Opt-out records.</strong> If you reply STOP, or the carrier reports that your number has opted out,
+    UNBND stores a one-way hash of the number so it is not texted again.</li>
+    <li><strong>Who sees it.</strong> Recruiters at the booth can see whether a text to a ticket was delivered or
+    failed, so they know if a student may have missed a call. They <strong>do not</strong> see your phone number.
+    Other users, organizers included, cannot see it either.</li>
+  </ul>
+  <p><strong>No sharing of mobile information.</strong> UNBND does not sell, rent or share mobile phone numbers,
+  SMS opt-in data or consent with third parties or affiliates for marketing or promotional purposes. Text messaging
+  opt-in data and consent are not shared with any third party. The only exception is the SMS delivery provider
+  named below, which processes them on UNBND's behalf only to deliver the texts you asked for.</p>
+
   <h3>Sign-in security records</h3>
   <p>The authentication service records each sign-in session with the <strong>IP address</strong> and
   <strong>device/browser identification string</strong> it came from, and keeps an authentication audit log of events
@@ -106,6 +152,8 @@
     <li>On Android, the state of the live queue notification, so it only rings when your position actually changes.</li>
     <li>When a recruiter exports a student list, the CSV file is written to the app's cache folder on that
     recruiter's device and handed to the system share sheet.</li>
+    <li>For a web guest, the browser stores the guest session and the private key for each ticket, so the ticket
+    reopens in the same browser. Clearing the site's data removes them.</li>
   </ul>
 
   <h3>The camera</h3>
@@ -152,6 +200,10 @@
     your contact details. If you do not want an employer to have your email address, do not join their queue.</li>
     <li>That access <strong>does not expire</strong>. A recruiter keeps seeing you in their student list for as long
     as both accounts exist and your ticket history exists, at every fair you met them at.</li>
+    <li><strong>Web guests.</strong> Recruiters at the booth see the name, majors and year you entered, your
+    ticket number and status, and whether a text was delivered. A web guest has no email address, so none is shared
+    or exported. Recruiters never see a guest's phone number. A phone number alone cannot open a ticket. Only the
+    private ticket link or the browser you joined in can.</li>
     <li><strong>Recruiters at booths you never joined</strong> see nothing about you.</li>
     <li><strong>The organizer of a fair</strong> sees the tickets at that fair's booths and the names, headshots and
     majors of the students holding them, plus per-booth counts. The organizer does <em>not</em> get student email
@@ -176,7 +228,8 @@
   <ul>
     <li>To run the queue: place you in line, show your position, and call you when it is your turn.</li>
     <li>To let the two people meeting recognise each other at the table.</li>
-    <li>To send the notifications you asked for.</li>
+    <li>To send the notifications you asked for, including queue texts to web guests who opted in.</li>
+    <li>To honor text opt-outs, limit abuse and SMS spending, and show recruiters when a text failed.</li>
     <li>To show recruiters and organizers who is at their own booth or fair, and nobody else's, and to let a
     recruiter keep a record of the students they met.</li>
     <li>To keep accounts secure and to answer your support emails.</li>
@@ -191,6 +244,10 @@
     <li><strong>Google (Firebase Cloud Messaging)</strong> on Android and <strong>Apple (APNs)</strong> on iOS — the
     platform channels each notification passes through. Google's messaging component also registers an app instance
     identifier for your installation with Google in order to deliver messages.</li>
+    <li><strong>Twilio</strong> — delivers queue texts to web guests who opted in. It receives your mobile number and
+    the text of each message (described <a href="#sms">above</a>). It reports delivery status, error codes and
+    price back to UNBND. When you reply to a text, it receives your reply and passes opt-out replies such as STOP
+    to UNBND. Twilio and the mobile carriers keep their own message records under their own policies.</li>
     <li><strong>Resend</strong> — the mail service that delivers account emails, such as the sign-up confirmation.</li>
     <li><strong>Google Fonts</strong> — when a recruiter uses the booth's <em>Print / save as PDF</em> sheet, the
     print preview loads a font from Google's font service, which reveals that device's IP address to Google. No
@@ -200,7 +257,6 @@
   </ul>
   <p>Apart from the student information recruiters and organizers see by design, UNBND does not share your data with
   anyone else.</p>
-
   <h2>Permissions UNBND asks for</h2>
   <ul>
     <li><strong>Camera</strong> — to scan booth QR codes, and to take a headshot if you choose that. You can decline
@@ -210,10 +266,24 @@
     the queue updates on screen while UNBND is open.</li>
   </ul>
 
-  <h2>How long data is kept</h2>
+  <h2 id="retention">How long data is kept</h2>
   <ul>
     <li><strong>Your account, profile, headshot, major and queue history</strong> are kept for as long as your
-    account exists. UNBND does not delete old tickets automatically and has no scheduled clean-up. You can request account deletion at any time — see <a href="delete-account.html">Delete your account and data</a>.</li>
+    account exists. For app accounts, UNBND does not delete old tickets automatically and has no scheduled clean-up. You can request account deletion at any time — see <a href="delete-account.html">Delete your account and data</a>.</li>
+    <li><strong>Web guest phone numbers, consent records and private ticket keys</strong> are deleted by a daily
+    clean-up 30 days after the ticket ends (completed, cancelled, missed or expired). The private ticket link stops
+    working 7 days after the ticket ends.</li>
+    <li><strong>Web guest names, majors and years</strong> are replaced with "Guest student" and cleared 30 days
+    after the guest's last ticket activity. The ticket rows and their timestamps remain, without contact details,
+    for queue statistics.</li>
+    <li><strong>Text delivery records</strong> (type, status, provider message ID, segments, price, error code)
+    remain with the ticket history. They do not contain your phone number or the message text.</li>
+    <li><strong>Text opt-outs.</strong> The one-way hash of a number that replied STOP is kept with no expiry, so
+    UNBND keeps honoring the opt-out.</li>
+    <li><strong>Rate-limit counters</strong> are deleted about 2 days after their time window ends.</li>
+    <li><strong>Copies at the SMS provider and carriers.</strong> Twilio and mobile carriers keep their own logs
+    of messages, which can include your number and the message text. Their retention is governed by their own
+    policies. UNBND has not set or verified a specific period for them.</li>
     <li><strong>Stars and student lists</strong> live as long as both accounts do. Deleting your account removes you
     from every recruiter's list.</li>
     <li><strong>Push tokens</strong> are deleted when the delivery service reports the device is no longer
@@ -241,6 +311,11 @@
     <em>Clear</em>.</li>
     <li><strong>Turn off notifications</strong> — revoke the notification permission for UNBND in your device
     settings at any time.</li>
+    <li><strong>Stop text messages</strong> — reply <strong>STOP</strong> to any UNBND text. You can also leave the
+    switch off and still join. Reply <strong>HELP</strong> for help, or email the support address. See the
+    <a href="terms.html#sms">SMS terms</a>.</li>
+    <li><strong>Web guests</strong> can ask for their ticket's contact details to be deleted early by emailing the
+    support address with the company, fair and ticket number. Do not send your private ticket link.</li>
     <li><strong>Turn off camera or photo access</strong> — revoke the permission in your device settings.</li>
     <li><strong>Ask what is held about you, or ask for a correction</strong> — email the support address.</li>
   </ul>
@@ -266,5 +341,5 @@
   <h2>Contact</h2>
   <p><a class="email" href="mailto:gucciyd248@gmail.com?subject=UNBND%20privacy%20question">gucciyd248@gmail.com</a></p>
 
-  </main><footer class="site-footer"><span>UNBND · Your time. Your future.</span><nav aria-label="Footer navigation"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a><a href="mailto:gucciyd248@gmail.com">Contact</a></nav></footer>
+  </main><footer class="site-footer"><span>UNBND · Your time. Your future.</span><nav aria-label="Footer navigation"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="mailto:gucciyd248@gmail.com">Contact</a></nav></footer>
 </body></html>

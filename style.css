@@ -71,3 +71,6 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--paper); pad
  .document { padding:40px 22px 56px; }
  .card { padding:20px; }
 }
+.document figure { margin:32px 0; }
+.document figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
+.document figcaption { margin-top:10px; font-size:14px; color:var(--muted); }

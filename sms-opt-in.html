@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNBND Text Message Opt-In</title>
+<meta name="description" content="How students opt in to UNBND queue text messages on a booth's web join page, with screenshots of the default-off form.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://dongyoon112.github.io/UpNext/sms-opt-in.html">
+<link rel="icon" href="unbnd-icon.svg" type="image/svg+xml">
+<link rel="icon" href="unbnd-icon-1024.png" type="image/png">
+<link rel="apple-touch-icon" href="unbnd-icon-1024.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="./" aria-label="UNBND home"><img src="unbnd-icon.svg" alt="" width="40" height="40">UNBND</a>
+<nav aria-label="Main navigation"><a href="./#support">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav>
+</header><main class="document" id="main" tabindex="-1">
+
+  <h1>Text message opt-in</h1>
+  <p class="muted small">Last updated 29 November 2026. How students opt in to UNBND queue alerts by text message.</p>
+
+  <h2>How opt-in works</h2>
+  <ol>
+    <li>At a career fair, a student scans a booth's QR code with their phone camera. It opens that booth's UNBND join
+    page in the browser. No app, account or email is needed.</li>
+    <li>The page asks for the student's name and optional major and year. Under <strong>Optional text
+    notifications</strong> there is a US mobile number field and a switch. The switch is <strong>off by
+    default</strong>.</li>
+    <li>Next to the switch is the consent statement below, with links to the
+    <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</li>
+    <li>To opt in, the student enters their mobile number and turns the switch on before tapping <strong>Join
+    queue</strong>. Leaving it off still lets them join. The page then tells them to keep their live ticket open.</li>
+    <li>UNBND records the number, the time of consent and the version of the wording shown. Consent covers only
+    that ticket and is asked for again on each new ticket.</li>
+  </ol>
+  <p>Texts cannot be turned on any other way. There is no keyword to text in, no paper form and no list import.</p>
+
+  <h2>Consent statement shown next to the switch</h2>
+  <pre>Text me UNBND queue alerts for this ticket: a join confirmation and a message when a recruiter calls me, up to 2 texts per ticket. Msg &amp; data rates may apply. Reply HELP for help or STOP to opt out. Consent is optional and not required to join. See the UNBND Privacy Policy and Terms of Service.</pre>
+
+  <h2>Screenshots</h2>
+  <p class="small">Captured from the UNBND web join page at phone size with synthetic test data. "Example Robotics" and
+  "Sam Example" are not real, and no phone number is shown.</p>
+  <figure>
+    <img src="sms-opt-in/form-default-off.png" width="390" height="1180" alt="UNBND Join a booth page for Example Robotics, Table A4. Under Optional text notifications: an empty US mobile number field, a switch that is off, the consent statement, and Privacy Policy and Terms of Service links. A note says you can join without texts.">
+    <figcaption>1. The join form as it first appears. The text switch is off.</figcaption>
+  </figure>
+  <figure>
+    <img src="sms-opt-in/form-switch-on.png" width="390" height="1080" alt="The same form with the switch turned on. Join queue stays disabled until a mobile number is entered.">
+    <figcaption>2. With the switch on, joining requires a mobile number. The number field is left empty here.</figcaption>
+  </figure>
+  <figure>
+    <img src="sms-opt-in/ticket-without-sms.png" width="390" height="870" alt="The resulting UNBND ticket for Example Robotics after joining with texts off. It says: Texts are off. Keep monitoring this live ticket for your call.">
+    <figcaption>3. The ticket after joining with texts off. Students who opt in see "Queue texts are enabled" instead.</figcaption>
+  </figure>
+
+  <h2>Messages</h2>
+  <p>At most two texts per ticket. Values in brackets change per ticket.</p>
+  <pre>UNBND: Joined [Company] ([Table]). Ticket #[number]. [private ticket link] Reply STOP to opt out.</pre>
+  <pre>UNBND: [Company] ([Table]): you are called by [Recruiter]. Arrive by [deadline]. [private ticket link] Reply STOP to opt out.</pre>
+  <p>Reply STOP to opt out, or HELP for help. Full details are in the <a href="terms.html#sms">SMS terms</a>.</p>
+
+  </main><footer class="site-footer"><span>UNBND · Your time. Your future.</span><nav aria-label="Footer navigation"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="mailto:gucciyd248@gmail.com">Contact</a></nav></footer>
+</body></html>

@@ -10,7 +10,11 @@ name and `/UpNext/` base path: store links depend on them.
   root of `main`; `.nojekyll` is preserved. No custom build or dependencies are needed.
 - Check the workflow for the pushed commit, then fetch all three public URLs and
   compare the returned content with the local files. A push alone is not deployment proof.
-- Public routes: `/UpNext/`, `/UpNext/privacy.html`, `/UpNext/delete-account.html`, `/UpNext/auth-callback.html`.
+- Public routes: `/UpNext/`, `/UpNext/privacy.html`, `/UpNext/terms.html`, `/UpNext/sms-opt-in.html`, `/UpNext/delete-account.html`, `/UpNext/auth-callback.html`.
+- The custom domain in `CNAME` (`auth.upnextcareers.tech`) is canonical: GitHub Pages redirects the `github.io` URLs to it.
+  Give carriers and Twilio the custom-domain URLs, which do not redirect.
+- The SMS consent statement on `terms.html` and `sms-opt-in.html` must match `SMS_CONSENT` in the Career repo's
+  `src/lib/guest.ts`. Changing it there also bumps the backend consent version.
 
 Email verification deployment and testing are documented in [EMAIL_VERIFICATION.md](EMAIL_VERIFICATION.md).
 
